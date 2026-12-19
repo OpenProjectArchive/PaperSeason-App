@@ -1,0 +1,90 @@
+{
+  "coauthor_profile": [
+    "공저자의 프로필·ORCID 등록을 유예 마감 전까지 완료하세요. 제출 저자 프로필은 논문 제출 때 필요합니다.",
+    "Complete coauthor profiles and ORCID before the grace deadline. The submitting author needs a working profile at submission."
+  ],
+  "meta": [
+    "메타리뷰와 최종 평가를 확인하고 커밋·재투고를 준비하세요.",
+    "Read meta-reviews and prepare commitment or resubmission."
+  ],
+  "reviewer_registration": [
+    "지정 리뷰 기여자의 자격과 등록 상태를 확인하세요.",
+    "Check the designated review contributor’s eligibility and registration."
+  ],
+  "reviewer_profile": [
+    "모든 저자의 리뷰어 등록 상태를 확인하세요.",
+    "Check reviewer registration for all authors."
+  ],
+  "checklist": [
+    "공식 윤리·Responsible NLP 체크리스트를 제출하세요.",
+    "Submit the official ethics / Responsible NLP checklist."
+  ],
+  "copyright": [
+    "출판·저작권 동의와 저자 정보를 확인하세요.",
+    "Check the publication agreement and author details."
+  ],
+  "slides": [
+    "학회 규격에 맞춰 발표 슬라이드를 제출하세요.",
+    "Submit presentation slides in the required format."
+  ],
+  "video": [
+    "발표 영상 규격과 업로드 안내를 확인하세요.",
+    "Check presentation video specifications and upload instructions."
+  ],
+  "profile": [
+    "계정·프로필과 공저자 정보를 미리 확인하세요.",
+    "Check account, profile and coauthor details early."
+  ],
+  "abstract": [
+    "제목·초록·저자 정보를 정리하고 등록하세요.",
+    "Prepare and register the title, abstract and author details."
+  ],
+  "paper": [
+    "본문 PDF, 익명성, 페이지 수와 제출 형식을 점검하세요.",
+    "Check the paper PDF, anonymity, page limit and submission format."
+  ],
+  "supplement": [
+    "추가 실험과 부록·코드 등 제출 자료를 정리하세요.",
+    "Organize supplementary experiments, appendices and supporting files."
+  ],
+  "paper_update": [
+    "수정 가능한 범위와 최종 업로드 파일을 확인하세요.",
+    "Check allowed changes and the final uploaded version."
+  ],
+  "reviews": [
+    "리뷰를 읽고 쟁점과 보완할 근거를 정리하세요.",
+    "Read the reviews and organize issues and supporting evidence."
+  ],
+  "rebuttal_start": [
+    "질문별 답변과 필요한 실험 근거를 준비하세요.",
+    "Prepare responses and evidence for each reviewer question."
+  ],
+  "rebuttal_end": [
+    "답변 분량·형식을 확인하고 최종 제출하세요.",
+    "Check response length and format, then submit the final response."
+  ],
+  "notification": [
+    "채택 결과와 후속 제출·등록 안내를 확인하세요.",
+    "Check the decision and follow-up submission and registration instructions."
+  ],
+  "commitment": [
+    "리뷰된 논문의 커밋 자격과 제출 대상을 확인하세요.",
+    "Check eligibility and the target venue for your reviewed paper."
+  ],
+  "camera": [
+    "수정 원고, 저자 정보와 출판용 최종 파일을 준비하세요.",
+    "Prepare revisions, author details and final publication files."
+  ],
+  "registration": [
+    "저자 등록 요건과 참가 일정을 확인하세요.",
+    "Check author registration requirements and attendance plans."
+  ],
+  "poster": [
+    "포스터·영상·슬라이드 등 요구되는 발표 자료를 준비하세요.",
+    "Prepare the presentation materials requested by your venue."
+  ],
+  "conference": [
+    "발표 순서와 현지·온라인 참가 일정을 확인하세요.",
+    "Check the presentation schedule and attendance arrangements."
+  ]
+}

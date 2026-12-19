@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "Paper Season",
+    "slug": "paper-season",
+    "version": "0.2.0",
+    "scheme": "paperseason",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "io.openprojectarchive.paperseason"
+    },
+    "android": {
+      "package": "io.openprojectarchive.paperseason",
+      "blockedPermissions": ["android.permission.SCHEDULE_EXACT_ALARM", "android.permission.USE_EXACT_ALARM"],
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [["expo-notifications", {"color": "#253650", "enableRemoteNotifications": false}]],
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}

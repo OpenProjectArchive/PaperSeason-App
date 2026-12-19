@@ -1,0 +1,202 @@
+[
+  {
+    "id": "cfp",
+    "label": "CFP 공개",
+    "group": "준비"
+  },
+  {
+    "id": "profile",
+    "label": "OpenReview 프로필 등록",
+    "group": "준비"
+  },
+  {
+    "id": "coauthor_profile",
+    "label": "공저자 프로필·ORCID 등록 유예 마감",
+    "group": "준비"
+  },
+  {
+    "id": "abstract",
+    "label": "초록 제출",
+    "group": "제출"
+  },
+  {
+    "id": "short_abstract",
+    "label": "단문·확장 초록 제출 · 별도 트랙",
+    "group": "제출"
+  },
+  {
+    "id": "late_abstract",
+    "label": "Late-breaking 초록 제출",
+    "group": "제출"
+  },
+  {
+    "id": "paper",
+    "label": "본논문 제출",
+    "group": "제출"
+  },
+  {
+    "id": "paper_update",
+    "label": "논문 수정 마감",
+    "group": "제출"
+  },
+  {
+    "id": "supplement",
+    "label": "추가 자료 제출",
+    "group": "제출"
+  },
+  {
+    "id": "desk",
+    "label": "사전 심사 / Phase 1",
+    "group": "심사"
+  },
+  {
+    "id": "reviewer_registration",
+    "label": "리뷰 기여자 등록",
+    "group": "제출"
+  },
+  {
+    "id": "reviewer_profile",
+    "label": "모든 저자 리뷰어 등록",
+    "group": "제출"
+  },
+  {
+    "id": "checklist",
+    "label": "윤리·Responsible NLP 체크리스트",
+    "group": "제출"
+  },
+  {
+    "id": "peer",
+    "label": "논문 심사 시작",
+    "group": "심사"
+  },
+  {
+    "id": "peer_end",
+    "label": "리뷰 작성 마감 · 리뷰어",
+    "group": "심사"
+  },
+  {
+    "id": "reviews",
+    "label": "리뷰 공개",
+    "group": "심사"
+  },
+  {
+    "id": "rebuttal_start",
+    "label": "Rebuttal 시작",
+    "group": "심사"
+  },
+  {
+    "id": "rebuttal_end",
+    "label": "Rebuttal 마감",
+    "group": "심사"
+  },
+  {
+    "id": "discussion_start",
+    "label": "저자·리뷰어 토론 시작",
+    "group": "심사"
+  },
+  {
+    "id": "discussion_end",
+    "label": "저자·리뷰어 토론 마감",
+    "group": "심사"
+  },
+  {
+    "id": "meta_start",
+    "label": "메타리뷰 시작",
+    "group": "심사"
+  },
+  {
+    "id": "meta_end",
+    "label": "메타리뷰 작성 마감 · AC",
+    "group": "심사"
+  },
+  {
+    "id": "meta",
+    "label": "메타리뷰 공개",
+    "group": "심사"
+  },
+  {
+    "id": "cycle_end",
+    "label": "ARR 심사 회차 종료",
+    "group": "심사"
+  },
+  {
+    "id": "reviewer_discussion_end",
+    "label": "리뷰어·AC 토론 마감",
+    "group": "심사"
+  },
+  {
+    "id": "commitment",
+    "label": "ARR 커밋",
+    "group": "결과"
+  },
+  {
+    "id": "notification_early",
+    "label": "조기 채택 결과",
+    "group": "결과"
+  },
+  {
+    "id": "notification",
+    "label": "채택 결과 발표",
+    "group": "결과"
+  },
+  {
+    "id": "camera_early",
+    "label": "조기 채택 논문 최종본",
+    "group": "결과"
+  },
+  {
+    "id": "camera",
+    "label": "최종 논문 제출",
+    "group": "결과"
+  },
+  {
+    "id": "withdrawal",
+    "label": "논문 철회 마감",
+    "group": "결과"
+  },
+  {
+    "id": "copyright",
+    "label": "저작권·출판 동의서",
+    "group": "결과"
+  },
+  {
+    "id": "early_registration",
+    "label": "조기 등록 마감",
+    "group": "발표"
+  },
+  {
+    "id": "regular_registration",
+    "label": "일반 등록 마감",
+    "group": "발표"
+  },
+  {
+    "id": "registration",
+    "label": "참가·저자 등록",
+    "group": "발표"
+  },
+  {
+    "id": "poster",
+    "label": "포스터 제출",
+    "group": "발표"
+  },
+  {
+    "id": "slides",
+    "label": "발표 슬라이드 제출",
+    "group": "발표"
+  },
+  {
+    "id": "video",
+    "label": "발표 영상 제출",
+    "group": "발표"
+  },
+  {
+    "id": "conference",
+    "label": "학회 개최",
+    "group": "발표"
+  },
+  {
+    "id": "proceedings",
+    "label": "논문집 출판",
+    "group": "발표"
+  }
+]

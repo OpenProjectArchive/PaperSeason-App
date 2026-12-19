@@ -1,0 +1,106 @@
+{
+  "fields": {
+    "ML": [
+      "머신러닝",
+      "Machine learning",
+      "#5e78be"
+    ],
+    "CV": [
+      "컴퓨터비전",
+      "Computer vision",
+      "#7b68a9"
+    ],
+    "NLP": [
+      "자연어처리·LLM",
+      "NLP & LLMs",
+      "#3b92a1"
+    ],
+    "Speech": [
+      "음성·오디오",
+      "Speech & audio",
+      "#bb7c42"
+    ],
+    "Robotics": [
+      "로보틱스",
+      "Robotics",
+      "#5b9b7a"
+    ],
+    "AI": [
+      "인공지능",
+      "Artificial Intelligence",
+      "#6f7a91"
+    ],
+    "BiomedicalEngineering": [
+      "의공학",
+      "Biomedical Engineering",
+      "#b77b4e"
+    ],
+    "BiomedicalImaging": [
+      "의생명 영상",
+      "Biomedical Imaging",
+      "#a4668d"
+    ],
+    "BCI": [
+      "뇌-컴퓨터 인터페이스",
+      "Brain-Computer Interface",
+      "#388f92"
+    ],
+    "Neuroscience": [
+      "신경과학",
+      "Neuroscience",
+      "#788796"
+    ],
+    "ComputationalNeuroscience": [
+      "계산신경과학",
+      "Computational Neuroscience",
+      "#8872b2"
+    ],
+    "Science": [
+      "AI for Science",
+      "AI for Science",
+      "#b85c78"
+    ]
+  },
+  "stages": {
+    "cfp": "Call for papers",
+    "profile": "OpenReview profile registration",
+    "abstract": "Abstract submission",
+    "paper": "Full paper submission",
+    "paper_update": "Paper update deadline",
+    "supplement": "Supplementary material",
+    "desk": "Desk review / Phase 1",
+    "peer": "Peer review",
+    "reviews": "Review release",
+    "rebuttal_start": "Rebuttal begins",
+    "rebuttal_end": "Rebuttal deadline",
+    "discussion_start": "Author–reviewer discussion begins",
+    "discussion_end": "Author–reviewer discussion ends",
+    "meta_start": "Meta-review begins",
+    "meta": "Meta-reviews released",
+    "reviewer_discussion_end": "Reviewer–AC discussion ends",
+    "commitment": "ARR commitment",
+    "notification": "Acceptance notification",
+    "camera": "Camera-ready submission",
+    "registration": "Attendee / author registration",
+    "poster": "Poster submission",
+    "conference": "Conference",
+    "proceedings": "Proceedings publication",
+    "reviewer_registration": "Review contributor registration",
+    "reviewer_profile": "Reviewer registration for all authors",
+    "checklist": "Ethics / Responsible NLP checklist",
+    "peer_end": "Review submission · reviewers",
+    "meta_end": "Meta-review deadline · ACs",
+    "cycle_end": "ARR cycle ends",
+    "withdrawal": "Withdrawal deadline",
+    "copyright": "Copyright / publication agreement",
+    "slides": "Presentation slides",
+    "video": "Presentation video",
+    "short_abstract": "Short / extended abstract · separate track",
+    "late_abstract": "Late-breaking abstract",
+    "notification_early": "Early acceptance notification",
+    "camera_early": "Camera-ready · early accepted papers",
+    "coauthor_profile": "Coauthor profile / ORCID grace deadline",
+    "early_registration": "Early-bird registration deadline",
+    "regular_registration": "Regular registration deadline"
+  }
+}

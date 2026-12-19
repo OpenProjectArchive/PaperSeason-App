@@ -1,0 +1,832 @@
+[
+  {
+    "conference_id": "acl27",
+    "stage": "paper",
+    "from": null,
+    "to": "2027-01-04T23:59:00-12:00",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:37:05+00:00",
+    "source": "https://2027.aclweb.org/",
+    "evidence": "ARR submission deadline | January 4, 2027"
+  },
+  {
+    "conference_id": "acl27",
+    "stage": "reviewer_registration",
+    "from": null,
+    "to": "2027-01-06T23:59:00-12:00",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:37:05+00:00",
+    "source": "https://2027.aclweb.org/",
+    "evidence": "Reviewer registration deadline | January 6, 2027"
+  },
+  {
+    "conference_id": "acl27",
+    "stage": "rebuttal_start",
+    "from": null,
+    "to": "2027-02-14T23:59:00-12:00",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:37:05+00:00",
+    "source": "https://2027.aclweb.org/",
+    "evidence": "Author response period | February 14-18, 2027"
+  },
+  {
+    "conference_id": "acl27",
+    "stage": "rebuttal_end",
+    "from": null,
+    "to": "2027-02-20",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:37:05+00:00",
+    "source": "https://aclrollingreview.org/dates",
+    "evidence": "ARR January 2027 | Author Response | February 14-February 20"
+  },
+  {
+    "conference_id": "acl27",
+    "stage": "commitment",
+    "from": null,
+    "to": "2027-03-15T23:59:00-12:00",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:37:05+00:00",
+    "source": "https://2027.aclweb.org/",
+    "evidence": "Commitment deadline | March 15, 2027"
+  },
+  {
+    "conference_id": "acl27",
+    "stage": "notification",
+    "from": null,
+    "to": "2027-05-07",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:37:05+00:00",
+    "source": "https://2027.aclweb.org/",
+    "evidence": "Notification of acceptance | May 7, 2027"
+  },
+  {
+    "conference_id": "acl27",
+    "stage": "withdrawal",
+    "from": null,
+    "to": "2027-05-21T23:59:00-12:00",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:37:05+00:00",
+    "source": "https://2027.aclweb.org/",
+    "evidence": "Withdrawal deadline | May 21, 2027"
+  },
+  {
+    "conference_id": "acl27",
+    "stage": "camera",
+    "from": null,
+    "to": "2027-05-21T23:59:00-12:00",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:37:05+00:00",
+    "source": "https://2027.aclweb.org/",
+    "evidence": "Camera-ready deadline | May 21, 2027"
+  },
+  {
+    "conference_id": "acl27",
+    "stage": "conference",
+    "from": "2027-08-17",
+    "to": "2027-08-20",
+    "kind": "extended",
+    "detected_at": "2026-12-11T08:37:05+00:00",
+    "source": "https://2027.aclweb.org/",
+    "evidence": "Main Conference | August 20–22, 2027"
+  },
+  {
+    "conference_id": "acl27",
+    "stage": "peer_end",
+    "from": null,
+    "to": "2027-02-06",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:37:05+00:00",
+    "source": "https://aclrollingreview.org/dates",
+    "evidence": "ARR January 2027 | peer_end | February 6"
+  },
+  {
+    "conference_id": "acl27",
+    "stage": "meta",
+    "from": null,
+    "to": "2027-03-09",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:37:05+00:00",
+    "source": "https://aclrollingreview.org/dates",
+    "evidence": "ARR January 2027 | meta | March 9"
+  },
+  {
+    "conference_id": "acl27",
+    "stage": "cycle_end",
+    "from": null,
+    "to": "2027-03-12",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:37:05+00:00",
+    "source": "https://aclrollingreview.org/dates",
+    "evidence": "ARR January 2027 | cycle_end | March 12"
+  },
+  {
+    "conference_id": "acl27",
+    "stage": "checklist",
+    "from": null,
+    "to": "2027-01-06",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:37:05+00:00",
+    "source": "https://aclrollingreview.org/dates",
+    "evidence": "ARR January 2027 | Checklist. It is now a separate form, to be completed 48h after submission"
+  },
+  {
+    "conference_id": "acl27",
+    "stage": "profile",
+    "from": null,
+    "to": "2027-01-11",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:37:05+00:00",
+    "source": "https://aclrollingreview.org/dates",
+    "evidence": "ARR January 2027 | ALL authors. Starting from October 2026, ALL authors must register OpenReview accounts (email registration no longer sufficient), including their ORCID. More details here . We are aware that it may be difficult to get in touch with all authors, and the grace period for this task for the non-submitting authors is as long as we can provide before assignment: one week after submission deadline"
+  },
+  {
+    "conference_id": "naacl27",
+    "stage": "notification",
+    "from": null,
+    "to": "2027-02-10",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:37:05+00:00",
+    "source": "https://2027.naacl.org/",
+    "evidence": "Notification of acceptance (main) | February 10, 2027"
+  },
+  {
+    "conference_id": "naacl27",
+    "stage": "camera",
+    "from": null,
+    "to": "2027-03-03T23:59:00-12:00",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:37:05+00:00",
+    "source": "https://2027.naacl.org/",
+    "evidence": "Camera-ready papers due (main) | March 3, 2027"
+  },
+  {
+    "conference_id": "naacl27",
+    "stage": "meta",
+    "from": null,
+    "to": "2026-12-17",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:37:05+00:00",
+    "source": "https://aclrollingreview.org/dates",
+    "evidence": "ARR October 2026 | meta | December 17"
+  },
+  {
+    "conference_id": "naacl27",
+    "stage": "reviewer_registration",
+    "from": null,
+    "to": "2026-10-14",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:37:05+00:00",
+    "source": "https://aclrollingreview.org/dates",
+    "evidence": "ARR October 2026 | reviewer_registration | October 14"
+  },
+  {
+    "conference_id": "naacl27",
+    "stage": "peer_end",
+    "from": null,
+    "to": "2026-11-16",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:37:05+00:00",
+    "source": "https://aclrollingreview.org/dates",
+    "evidence": "ARR October 2026 | peer_end | November 16"
+  },
+  {
+    "conference_id": "naacl27",
+    "stage": "cycle_end",
+    "from": null,
+    "to": "2026-12-20",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:37:05+00:00",
+    "source": "https://aclrollingreview.org/dates",
+    "evidence": "ARR October 2026 | cycle_end | December 20"
+  },
+  {
+    "conference_id": "naacl27",
+    "stage": "rebuttal_start",
+    "from": null,
+    "to": "2026-11-24",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:37:05+00:00",
+    "source": "https://aclrollingreview.org/dates",
+    "evidence": "ARR October 2026 | Author Response | November 24-November 30"
+  },
+  {
+    "conference_id": "naacl27",
+    "stage": "rebuttal_end",
+    "from": null,
+    "to": "2026-11-30",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:37:05+00:00",
+    "source": "https://aclrollingreview.org/dates",
+    "evidence": "ARR October 2026 | Author Response | November 24-November 30"
+  },
+  {
+    "conference_id": "naacl27",
+    "stage": "checklist",
+    "from": null,
+    "to": "2026-10-14",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:37:05+00:00",
+    "source": "https://aclrollingreview.org/dates",
+    "evidence": "ARR October 2026 | Checklist. It is now a separate form, to be completed 48h after submission"
+  },
+  {
+    "conference_id": "naacl27",
+    "stage": "profile",
+    "from": null,
+    "to": "2026-10-19",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:37:05+00:00",
+    "source": "https://aclrollingreview.org/dates",
+    "evidence": "ARR October 2026 | ALL authors. Starting from October 2026, ALL authors must register OpenReview accounts (email registration no longer sufficient), including their ORCID. More details here . We are aware that it may be difficult to get in touch with all authors, and the grace period for this task for the non-submitting authors is as long as we can provide before assignment: one week after submission deadline"
+  },
+  {
+    "conference_id": "eacl27",
+    "stage": "rebuttal_start",
+    "from": null,
+    "to": "2026-09-14T23:59:00-12:00",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:37:05+00:00",
+    "source": "https://2027.eacl.org/calls/papers/",
+    "evidence": "Author response period | Sept 14-19, 2026"
+  },
+  {
+    "conference_id": "eacl27",
+    "stage": "rebuttal_end",
+    "from": null,
+    "to": "2026-09-24",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:37:05+00:00",
+    "source": "https://aclrollingreview.org/dates",
+    "evidence": "ARR August 2026 | Author Response | September 14-September 24*"
+  },
+  {
+    "conference_id": "eacl27",
+    "stage": "meta",
+    "from": null,
+    "to": "2026-10-08",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:37:05+00:00",
+    "source": "https://2027.eacl.org/calls/papers/",
+    "evidence": "Meta review released | October 8, 2026"
+  },
+  {
+    "conference_id": "eacl27",
+    "stage": "commitment",
+    "from": null,
+    "to": "2026-10-11",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:37:05+00:00",
+    "source": "https://aclrollingreview.org/dates",
+    "evidence": "EACL 2027 | commitment | 2026-10-11"
+  },
+  {
+    "conference_id": "eacl27",
+    "stage": "reviewer_registration",
+    "from": null,
+    "to": "2026-08-05",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:37:05+00:00",
+    "source": "https://aclrollingreview.org/dates",
+    "evidence": "ARR August 2026 | reviewer_registration | August 5"
+  },
+  {
+    "conference_id": "eacl27",
+    "stage": "peer_end",
+    "from": null,
+    "to": "2026-09-07",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:37:05+00:00",
+    "source": "https://aclrollingreview.org/dates",
+    "evidence": "ARR August 2026 | peer_end | September 7"
+  },
+  {
+    "conference_id": "eacl27",
+    "stage": "cycle_end",
+    "from": null,
+    "to": "2026-10-11",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:37:05+00:00",
+    "source": "https://aclrollingreview.org/dates",
+    "evidence": "ARR August 2026 | cycle_end | October 11"
+  },
+  {
+    "conference_id": "eacl27",
+    "stage": "checklist",
+    "from": null,
+    "to": "2026-08-05",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:37:05+00:00",
+    "source": "https://aclrollingreview.org/dates",
+    "evidence": "ARR August 2026 | Checklist. It is now a separate form, to be completed 48h after submission"
+  },
+  {
+    "conference_id": "ijcai27",
+    "stage": "notification",
+    "from": null,
+    "to": "2027-04-21",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:37:05+00:00",
+    "source": "https://2027.ijcai.org/",
+    "evidence": "Paper Notification | April 21, 2027"
+  },
+  {
+    "conference_id": "ijcai27",
+    "stage": "rebuttal_start",
+    "from": null,
+    "to": "2027-03-30",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:37:05+00:00",
+    "source": "https://2027.ijcai.org/ijcai-2027-call-for-papers-main-track/",
+    "evidence": "Author response period | March 30 – April 2, 2027"
+  },
+  {
+    "conference_id": "ijcai27",
+    "stage": "rebuttal_end",
+    "from": null,
+    "to": "2027-04-02",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:37:05+00:00",
+    "source": "https://2027.ijcai.org/ijcai-2027-call-for-papers-main-track/",
+    "evidence": "Author response period | March 30 – April 2, 2027"
+  },
+  {
+    "conference_id": "eccv26",
+    "stage": "supplement",
+    "from": null,
+    "to": "2026-03-12",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:44:01+00:00",
+    "source": "https://eccv.ecva.net/Conferences/2026/Dates",
+    "evidence": "Supplemental materials deadline | Mar 12 '26 10:00 PM UTC"
+  },
+  {
+    "conference_id": "eccv26",
+    "stage": "reviews",
+    "from": null,
+    "to": "2026-05-02",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:44:01+00:00",
+    "source": "https://eccv.ecva.net/Conferences/2026/Dates",
+    "evidence": "Reviews released to authors | May 02 '26"
+  },
+  {
+    "conference_id": "eccv26",
+    "stage": "notification",
+    "from": null,
+    "to": "2026-06-17",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:44:01+00:00",
+    "source": "https://eccv.ecva.net/Conferences/2026/Dates",
+    "evidence": "Final decisions | Jun 17 '26"
+  },
+  {
+    "conference_id": "eccv26",
+    "stage": "camera",
+    "from": null,
+    "to": "2026-06-30T23:59:00-12:00",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:44:01+00:00",
+    "source": "https://eccv.ecva.net/Conferences/2026/Dates",
+    "evidence": "Camera ready deadline | Jun 30 '26 (Anywhere on Earth)"
+  },
+  {
+    "conference_id": "naacl27",
+    "stage": "reviewer_profile",
+    "from": null,
+    "to": "2026-10-12",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:44:01+00:00",
+    "source": "https://2027.naacl.org/calls/main_conference_papers/",
+    "evidence": "Reviewer registration deadline for ALL authors | October 12, 2026"
+  },
+  {
+    "conference_id": "eacl27",
+    "stage": "reviewer_profile",
+    "from": null,
+    "to": "2026-08-05",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:44:01+00:00",
+    "source": "https://2027.eacl.org/calls/papers/",
+    "evidence": "Reviewer registration deadline for ALL authors | Aug 5, 2026"
+  },
+  {
+    "conference_id": "eacl27",
+    "stage": "discussion_start",
+    "from": null,
+    "to": "2026-09-20",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:44:01+00:00",
+    "source": "https://2027.eacl.org/calls/papers/",
+    "evidence": "Reviewer engagement and Author-reviewer discussion | Sept 20-24, 2026"
+  },
+  {
+    "conference_id": "eacl27",
+    "stage": "discussion_end",
+    "from": null,
+    "to": "2026-09-24",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:44:01+00:00",
+    "source": "https://2027.eacl.org/calls/papers/",
+    "evidence": "Reviewer engagement and Author-reviewer discussion | Sept 20-24, 2026"
+  },
+  {
+    "conference_id": "eacl27",
+    "stage": "notification",
+    "from": null,
+    "to": "2026-11-12",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:44:01+00:00",
+    "source": "https://2027.eacl.org/calls/papers/",
+    "evidence": "Notification of acceptance (long & short papers) | November 12, 2026"
+  },
+  {
+    "conference_id": "eacl27",
+    "stage": "camera",
+    "from": null,
+    "to": "2026-11-26T23:59:00-12:00",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:44:01+00:00",
+    "source": "https://2027.eacl.org/calls/papers/",
+    "evidence": "Camera-ready papers due (long & short) | November 26, 2026"
+  },
+  {
+    "conference_id": "aaai27",
+    "stage": "supplement",
+    "from": null,
+    "to": "2026-07-31T23:59:00-12:00",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:44:01+00:00",
+    "source": "https://aaai.org/conference/aaai/aaai-27/",
+    "evidence": "AAAI 2027 | supplement | July 31, 2026"
+  },
+  {
+    "conference_id": "aaai27",
+    "stage": "desk",
+    "from": null,
+    "to": "2026-09-24",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:44:01+00:00",
+    "source": "https://aaai.org/conference/aaai/aaai-27/",
+    "evidence": "AAAI 2027 | desk | September 24, 2026"
+  },
+  {
+    "conference_id": "aaai27",
+    "stage": "rebuttal_start",
+    "from": null,
+    "to": "2026-10-24",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:44:01+00:00",
+    "source": "https://aaai.org/conference/aaai/aaai-27/",
+    "evidence": "October 24-31, 2026 | Author feedback window"
+  },
+  {
+    "conference_id": "aaai27",
+    "stage": "rebuttal_end",
+    "from": null,
+    "to": "2026-10-31",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:44:01+00:00",
+    "source": "https://aaai.org/conference/aaai/aaai-27/",
+    "evidence": "October 24-31, 2026 | Author feedback window"
+  },
+  {
+    "conference_id": "aaai27",
+    "stage": "notification",
+    "from": null,
+    "to": "2026-11-30",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:44:01+00:00",
+    "source": "https://aaai.org/conference/aaai/aaai-27/",
+    "evidence": "AAAI 2027 | notification | November 30, 2026"
+  },
+  {
+    "conference_id": "aaai27",
+    "stage": "camera",
+    "from": null,
+    "to": "2026-12-14T23:59:00-12:00",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:44:01+00:00",
+    "source": "https://aaai.org/conference/aaai/aaai-27/",
+    "evidence": "AAAI 2027 | camera | December 14, 2026 "
+  },
+  {
+    "conference_id": "sfn27",
+    "stage": "paper_update",
+    "from": null,
+    "to": "2027-05-27T14:00:00-04:00",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:44:01+00:00",
+    "source": "https://www.sfn.org/meetings/neuroscience-2027/general-information/dates-and-deadlines",
+    "evidence": "May 27 | Edits to submitted abstracts must be entered by 2 p.m. EDT"
+  },
+  {
+    "conference_id": "sfn27",
+    "stage": "late_abstract",
+    "from": null,
+    "to": "2027-08-12",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:44:01+00:00",
+    "source": "https://www.sfn.org/meetings/neuroscience-2027/general-information/dates-and-deadlines",
+    "evidence": "SfN 2027 | late_abstract | August 12"
+  },
+  {
+    "conference_id": "cosyne27",
+    "stage": "registration",
+    "from": null,
+    "to": "2027-01-31T23:59:00-12:00",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:44:01+00:00",
+    "source": "https://www.cosyne.org/cosyne-home",
+    "evidence": "COSYNE 2027 | registration |  31 January 2027, 11:59 PM, AoE"
+  },
+  {
+    "conference_id": "ccn27",
+    "stage": "notification",
+    "from": null,
+    "to": "2027-05-03",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:44:01+00:00",
+    "source": "https://www.ccneuro.org/dates-and-deadlines/",
+    "evidence": "CCN 2027 | notification | May 3, 2027"
+  },
+  {
+    "conference_id": "miccai27",
+    "stage": "supplement",
+    "from": null,
+    "to": "2027-02-25T23:59:00-08:00",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:47:18+00:00",
+    "source": "https://conferences.miccai.org/2027/en/IMPORTANT-DATES.html",
+    "evidence": "MICCAI 2027 | supplement | Thursday, February 25, 2027, 23:59 Pacific Standard Time (PST) 25"
+  },
+  {
+    "conference_id": "miccai27",
+    "stage": "notification_early",
+    "from": null,
+    "to": "2027-05-06",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:47:18+00:00",
+    "source": "https://conferences.miccai.org/2027/en/IMPORTANT-DATES.html",
+    "evidence": "MICCAI 2027 | notification_early | EOD on May 6, 2027, Pacific Time 6"
+  },
+  {
+    "conference_id": "miccai27",
+    "stage": "reviews",
+    "from": null,
+    "to": "2027-05-06",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:47:18+00:00",
+    "source": "https://conferences.miccai.org/2027/en/IMPORTANT-DATES.html",
+    "evidence": "MICCAI 2027 | reviews | EOD on May 6, 2027, Pacific Time 6"
+  },
+  {
+    "conference_id": "miccai27",
+    "stage": "notification",
+    "from": null,
+    "to": "2027-06-11",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:47:18+00:00",
+    "source": "https://conferences.miccai.org/2027/en/IMPORTANT-DATES.html",
+    "evidence": "MICCAI 2027 | notification | EOD on June 11, 2027, Pacific Time 11"
+  },
+  {
+    "conference_id": "miccai27",
+    "stage": "camera_early",
+    "from": null,
+    "to": "2027-05-24",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:47:18+00:00",
+    "source": "https://conferences.miccai.org/2027/en/IMPORTANT-DATES.html",
+    "evidence": "MICCAI 2027 | camera_early | Monday, May 24, 2027 24"
+  },
+  {
+    "conference_id": "miccai27",
+    "stage": "camera",
+    "from": null,
+    "to": "2027-06-25",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:47:18+00:00",
+    "source": "https://conferences.miccai.org/2027/en/IMPORTANT-DATES.html",
+    "evidence": "MICCAI 2027 | camera | Friday, June 25, 2027 25"
+  },
+  {
+    "conference_id": "miccai27",
+    "stage": "registration",
+    "from": null,
+    "to": "2027-06-25",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:47:18+00:00",
+    "source": "https://conferences.miccai.org/2027/en/IMPORTANT-DATES.html",
+    "evidence": "MICCAI 2027 | registration | Friday, June 25, 2027 25"
+  },
+  {
+    "conference_id": "naacl27",
+    "stage": "cfp",
+    "from": null,
+    "to": "2026-08-14",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:52:47+00:00",
+    "source": "https://2027.naacl.org/",
+    "evidence": "Call for papers is out. | August 14, 2026"
+  },
+  {
+    "conference_id": "acl27",
+    "stage": "profile",
+    "from": null,
+    "to": "2027-01-04",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:53:57+00:00",
+    "source": "https://aclrollingreview.org/dates",
+    "evidence": "ARR January 2027 | at least the submitting author must have a functional profile by the submission deadline"
+  },
+  {
+    "conference_id": "naacl27",
+    "stage": "profile",
+    "from": null,
+    "to": "2026-10-12",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:53:57+00:00",
+    "source": "https://aclrollingreview.org/dates",
+    "evidence": "ARR October 2026 | at least the submitting author must have a functional profile by the submission deadline"
+  },
+  {
+    "conference_id": "eacl27",
+    "stage": "profile",
+    "from": null,
+    "to": "2026-08-03",
+    "kind": "published",
+    "detected_at": "2026-12-11T08:53:57+00:00",
+    "source": "https://aclrollingreview.org/dates",
+    "evidence": "ARR August 2026 | at least the submitting author must have a functional profile by the submission deadline"
+  },
+  {
+    "conference_id": "bhi26",
+    "stage": "paper",
+    "from": null,
+    "to": "2026-07-03T23:59:00-08:00",
+    "kind": "published",
+    "detected_at": "2026-12-11T09:10:18+00:00",
+    "source": "https://bhi.embs.org/2026/",
+    "evidence": "BHI 2026 | paper | 3 July 2026 23:59 PST"
+  },
+  {
+    "conference_id": "bhi26",
+    "stage": "reviews",
+    "from": null,
+    "to": "2026-08-07",
+    "kind": "published",
+    "detected_at": "2026-12-11T09:10:18+00:00",
+    "source": "https://bhi.embs.org/2026/",
+    "evidence": "BHI 2026 | reviews | 7 August 2026"
+  },
+  {
+    "conference_id": "bhi26",
+    "stage": "rebuttal_end",
+    "from": null,
+    "to": "2026-09-11T23:59:00-08:00",
+    "kind": "published",
+    "detected_at": "2026-12-11T09:10:18+00:00",
+    "source": "https://bhi.embs.org/2026/",
+    "evidence": "BHI 2026 | rebuttal_end | 11 September 2026 23:59 PST"
+  },
+  {
+    "conference_id": "bhi26",
+    "stage": "notification",
+    "from": null,
+    "to": "2026-09-25",
+    "kind": "published",
+    "detected_at": "2026-12-11T09:10:18+00:00",
+    "source": "https://bhi.embs.org/2026/",
+    "evidence": "BHI 2026 | notification | 25 September 2026"
+  },
+  {
+    "conference_id": "bcimeeting27",
+    "stage": "cfp",
+    "from": null,
+    "to": "2026-11-16",
+    "kind": "published",
+    "detected_at": "2026-12-11T09:10:18+00:00",
+    "source": "https://bcisociety.org/bci-meeting/",
+    "evidence": "BCI Meeting 2027 | cfp | November 16, 2026"
+  },
+  {
+    "conference_id": "bcimeeting27",
+    "stage": "abstract",
+    "from": null,
+    "to": "2027-01-15",
+    "kind": "published",
+    "detected_at": "2026-12-11T09:10:18+00:00",
+    "source": "https://bcisociety.org/bci-meeting/",
+    "evidence": "BCI Meeting 2027 | abstract | January 15, 2027"
+  },
+  {
+    "conference_id": "bcimeeting27",
+    "stage": "notification",
+    "from": null,
+    "to": "2027-03-03",
+    "kind": "published",
+    "detected_at": "2026-12-11T09:10:18+00:00",
+    "source": "https://bcisociety.org/bci-meeting/",
+    "evidence": "BCI Meeting 2027 | notification | March 3, 2027"
+  },
+  {
+    "conference_id": "bcimeeting27",
+    "stage": "early_registration",
+    "from": null,
+    "to": "2027-04-07",
+    "kind": "published",
+    "detected_at": "2026-12-11T09:10:18+00:00",
+    "source": "https://bcisociety.org/bci-meeting/",
+    "evidence": "BCI Meeting 2027 | early_registration | April 7, 2027"
+  },
+  {
+    "conference_id": "bcimeeting27",
+    "stage": "regular_registration",
+    "from": null,
+    "to": "2027-05-07",
+    "kind": "published",
+    "detected_at": "2026-12-11T09:10:18+00:00",
+    "source": "https://bcisociety.org/bci-meeting/",
+    "evidence": "BCI Meeting 2027 | regular_registration | May 7, 2027"
+  },
+  {
+    "conference_id": "bcimeeting27",
+    "stage": "registration",
+    "from": null,
+    "to": "2027-06-07",
+    "kind": "published",
+    "detected_at": "2026-12-11T09:10:18+00:00",
+    "source": "https://bcisociety.org/bci-meeting/",
+    "evidence": "BCI Meeting 2027 | registration | June 7, 2027"
+  },
+  {
+    "conference_id": "winterbci27",
+    "stage": "paper",
+    "from": null,
+    "to": "2026-11-25",
+    "kind": "published",
+    "detected_at": "2026-12-11T09:10:18+00:00",
+    "source": "https://brain.korea.ac.kr/bci2027/importantdate.php",
+    "evidence": "Paper submission deadline | November 25, 2026"
+  },
+  {
+    "conference_id": "winterbci27",
+    "stage": "notification",
+    "from": null,
+    "to": "2026-12-20",
+    "kind": "published",
+    "detected_at": "2026-12-11T09:10:18+00:00",
+    "source": "https://brain.korea.ac.kr/bci2027/importantdate.php",
+    "evidence": "Acceptance notification | December 20, 2026"
+  },
+  {
+    "conference_id": "winterbci27",
+    "stage": "camera",
+    "from": null,
+    "to": "2027-01-01",
+    "kind": "published",
+    "detected_at": "2026-12-11T09:10:18+00:00",
+    "source": "https://brain.korea.ac.kr/bci2027/importantdate.php",
+    "evidence": "Camera-ready manuscripts deadline | January 1, 2027"
+  },
+  {
+    "conference_id": "winterbci27",
+    "stage": "early_registration",
+    "from": null,
+    "to": "2026-12-31",
+    "kind": "published",
+    "detected_at": "2026-12-11T09:10:18+00:00",
+    "source": "https://brain.korea.ac.kr/bci2027/importantdate.php",
+    "evidence": "Early-bird registration deadline | December 31, 2026"
+  },
+  {
+    "conference_id": "ccn27",
+    "stage": "regular_registration",
+    "from": null,
+    "to": "2027-07-07T23:59:00-12:00",
+    "kind": "published",
+    "detected_at": "2026-12-11T09:13:01+00:00",
+    "source": "https://www.ccneuro.org/dates-and-deadlines/",
+    "evidence": "Standard Registration Deadline | July 7, 2027"
+  },
+  {
+    "conference_id": "embc28",
+    "stage": "conference",
+    "from": null,
+    "to": "2028-07-24",
+    "kind": "published",
+    "detected_at": "2026-12-11T09:48:54+00:00",
+    "source": "https://embc.embs.org/2028/important-dates/",
+    "evidence": "24 – 28 July 2028"
+  },
+  {
+    "conference_id": "acl27",
+    "stage": "rebuttal_end",
+    "from": "2027-02-20",
+    "to": "2027-02-18T23:59:00-12:00",
+    "kind": "advanced",
+    "detected_at": "2026-12-18T05:30:38+00:00",
+    "source": "https://2027.aclweb.org/",
+    "evidence": "Author response period | February 14-18, 2027"
+  }
+]

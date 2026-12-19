@@ -1,0 +1,11 @@
+export type UserPreferences = { saved: string[]; lang: 'ko' | 'en'; reminders: boolean; reminderDays: 1 | 3 | 7 };
+export const defaults: UserPreferences = { saved: [], lang: 'ko', reminders: false, reminderDays: 1 };
+export function parsePreferences(value: string | null, knownIds: Set<string>): UserPreferences {
+  if (!value) return { ...defaults, saved: [] };
+  const data = JSON.parse(value);
+  if (!data || data.version !== 1 || !Array.isArray(data.saved)) throw new Error('Invalid saved preferences');
+  return { saved: [...new Set<string>(data.saved.filter((id: unknown) => typeof id === 'string' && knownIds.has(id)))],
+    lang: data.lang === 'en' ? 'en' : 'ko', reminders: data.reminders === true,
+    reminderDays: [1,3,7].includes(data.reminderDays) ? data.reminderDays : 1 };
+}
+export function serializePreferences(value: UserPreferences): string { return JSON.stringify({ version: 1, ...value }); }
