@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { archiveYears, daysAway, filterEvents, formatDate, isPast, makeEvents, planReminders, toCalendar, type Venue, type Labels, type Filters } from '../src/lib/model.ts';
+import { archiveYears, catalogDates, daysAway, filterEvents, formatDate, isPast, makeEvents, nextCatalogDate, planReminders, submissionSummary, toCalendar, type CatalogItem, type Venue, type Labels, type Filters } from '../src/lib/model.ts';
 import { parsePreferences, serializePreferences } from '../src/lib/persistence.ts';
 
 const labels: Labels={fields:{ML:['머신러닝','Machine learning']},stages:{paper:'Paper deadline',conference:'Conference'}};
@@ -52,6 +52,7 @@ test('field, query, saved-only and venue kind filters compose',()=>{
 test('conflicting dates do not create reminders; nearest 60 are deterministic',()=>{
   const paper=events.find(e=>e.stage==='paper')!;
   assert.equal(planReminders([{...paper,conflicting_dates:[{}]}],['a'],1,'en',labels,now).length,0);
+  assert.equal(planReminders([{...paper,needs_review:true}],['a'],1,'en',labels,now).length,0);
   const many=Array.from({length:75},(_,i)=>({...paper,id:`a:${i}`,at:new Date(now+(i+2)*86400000).toISOString()}));
   const planned=planReminders(many,['a'],1,'en',labels,now);
   assert.equal(planned.length,60);assert.equal(new Set(planned.map(e=>e.id)).size,60);
@@ -81,4 +82,39 @@ test('bundled original schedules normalize without duplicate IDs or committee re
   const normalized=makeEvents(venues,stages);
   assert.ok(normalized.length>100);assert.equal(new Set(normalized.map(e=>e.id)).size,normalized.length);
   assert.ok(normalized.every(e=>e.publication?.audience!=='committee'));
+});
+test('workshop dates read like venue dates and the next one skips what has passed',()=>{
+  const item: CatalogItem={id:'w1',title:'Creative AI',url:'https://example.com/list#w1',dates:[
+    {stage:'conference',date:'2027-02-22',end:'2027-02-22'},
+    {stage:'camera',on:'2026-12-23',original:'2026-12-23 · 시각 미공개'},
+    {stage:'paper',at:'2026-11-20T23:59:00-12:00',original:'2026-11-20 23:59 AoE'}]};
+  const dates=catalogDates(item);
+  assert.deepEqual(dates.map(d=>d.stage),['paper','camera','conference']);
+  assert.equal(dates[1].date,'2026-12-23');
+  assert.equal(formatDate(dates[0],'en').date,'2026-11-20');
+  assert.equal(formatDate(dates[0],'en').detail,'2026-11-20 23:59 AoE');
+  assert.equal(nextCatalogDate(item,Date.parse('2026-12-01T00:00:00Z'))!.stage,'camera');
+  assert.equal(nextCatalogDate(item,Date.parse('2027-03-01T00:00:00Z')),undefined);
+  assert.deepEqual(catalogDates({id:'w2',title:'No dates',url:'https://example.com'}),[]);
+});
+test('submission requirements read as short lines in both languages',()=>{
+  const submission={items:[{type:'short',max:4},{type:'poster',max:4},{type:'full',max:7,refs:'excluded' as const}],
+    review:'double',links:[{system:'OpenReview',kind:'submit',url:'https://openreview.net/x'},{system:'OpenReview',kind:'commit',url:'https://openreview.net/y'}]};
+  assert.deepEqual(submissionSummary(submission,'ko'),['짧은 논문 4쪽, 포스터 4쪽, 정식 논문 7쪽 (참고문헌 제외)','이중 익명 심사','OpenReview']);
+  assert.deepEqual(submissionSummary(submission,'en'),['Short paper 4 pp, Poster 4 pp, Full paper 7 pp (references excluded)','Double-blind review','OpenReview']);
+  assert.deepEqual(submissionSummary({links:[{url:'https://example.com'}]},'ko'),[]);
+  assert.deepEqual(submissionSummary(undefined,'ko'),[]);
+  assert.deepEqual(submissionSummary({items:[{type:'tiny',max:2}],review:'single'},'en'),['Tiny paper 2 pp','Single-blind review']);
+});
+test('every bundled workshop has an ID, a link and dates the app can read',()=>{
+  const catalog=JSON.parse(readFileSync(new URL('../src/data/workshop-catalog.json',import.meta.url),'utf8'));
+  const items: CatalogItem[]=catalog.groups.flatMap((group:{items:CatalogItem[]})=>group.items);
+  assert.ok(items.length>500);
+  for(const group of catalog.groups)assert.equal(new Set(group.items.map((i:CatalogItem)=>i.id)).size,group.items.length);
+  assert.ok(items.every(item=>item.id&&item.title&&/^https?:/.test(item.url)));
+  const dated=items.flatMap(item=>catalogDates(item));
+  assert.ok(dated.length>400);
+  assert.ok(dated.every(date=>!date.at||Number.isFinite(Date.parse(date.at))));
+  assert.ok(dated.every(date=>!date.date||/^\d{4}-\d{2}-\d{2}$/.test(date.date)));
+  assert.ok(items.some(item=>submissionSummary(item.submission,'ko').length));
 });

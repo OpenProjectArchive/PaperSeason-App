@@ -8,13 +8,28 @@ export type RawDate = {
   zone?: string; original?: string; source?: string; note?: string;
   conflicting_dates?: {date?: string; source?: string}[];
   previous?: string; change_kind?: string;
+  needs_review?: boolean; review_reason?: string;
 };
 export type RawEvent = RawDate & { stage: string; label?: string; type?: string };
+export type SubmissionLink = { system?: string; kind?: string; url: string; dated?: boolean };
+export type SubmissionItem = { type: string; max?: number; refs?: string; evidence?: string };
+export type Submission = {
+  items?: SubmissionItem[]; links?: SubmissionLink[];
+  review?: string; template?: string; guide?: string; source?: string;
+};
 export type Venue = {
   id: string; name: string; fullName?: string; year: number; field: string;
   location: string; source: string; kind?: string; parent?: string; tags?: string[];
   events: RawEvent[]; milestones?: Partial<Record<string, RawDate>>;
   schedule?: { state?: string; stages?: Partial<Record<string, Publication>> };
+  submission?: Submission;
+};
+// One workshop in an official accepted list, as PaperSeason-Web publishes it.
+export type CatalogDate = RawDate & { stage: string; label?: string; evidence?: string };
+export type CatalogItem = {
+  id: string; title: string; url: string; field?: string;
+  site?: string; site_status?: string; site_checked?: string;
+  dates?: CatalogDate[]; submission?: Submission;
 };
 export type Stage = { id: string; label: string; group: string };
 export type ResearchEvent = RawDate & {
@@ -96,9 +111,53 @@ export function formatDate(event: RawDate, lang: Language): { date: string; deta
   return { date: lang === 'ko' ? '일정 발표 대기' : 'Dates to be announced', detail: lang === 'ko' ? '학회의 공식 안내를 확인하세요.' : 'Check the official venue notice.' };
 }
 
+// A workshop's dates arrive as the source wrote them, so `on` becomes `date`
+// exactly as makeEvents does for a venue, and the list is ordered by time.
+export function catalogDates(item: CatalogItem): CatalogDate[] {
+  return (item.dates || [])
+    .map(date => ({ ...date, date: date.on || date.date }))
+    .sort((a, b) => eventTime(a) - eventTime(b) || a.stage.localeCompare(b.stage));
+}
+export function nextCatalogDate(item: CatalogItem, now = Date.now()): CatalogDate | undefined {
+  return catalogDates(item).find(date => hasDate(date) && !isPast(date, now));
+}
+
+const paperTypes: Record<string, [string, string]> = {
+  full: ['정식 논문', 'Full paper'], short: ['짧은 논문', 'Short paper'], paper: ['논문', 'Paper'],
+  extended: ['확장 초록', 'Extended abstract'], position: ['포지션 논문', 'Position paper'],
+  tiny: ['타이니 논문', 'Tiny paper'], demo: ['데모', 'Demo'], abstract: ['초록', 'Abstract'],
+  poster: ['포스터', 'Poster'], wip: ['진행 중 연구', 'Work in progress'],
+  regular: ['일반 논문', 'Regular paper'], nonarchival: ['비수록 논문', 'Non-archival paper'],
+};
+export function paperTypeLabel(type: string, lang: Language): string {
+  return paperTypes[type]?.[lang === 'ko' ? 0 : 1] || type;
+}
+// Short chips for a call for papers: how long, how it is reviewed, where it goes.
+export function submissionSummary(submission: Submission | undefined, lang: Language): string[] {
+  if (!submission) return [];
+  const ko = lang === 'ko', summary: string[] = [];
+  const sized = (submission.items || []).filter(item => typeof item.max === 'number');
+  const seen = new Set<string>();
+  const pages = sized.filter(item => {
+    const key = `${item.type}:${item.max}`;
+    return !seen.has(key) && seen.add(key);
+  }).map(item => `${paperTypeLabel(item.type, lang)} ${item.max}${ko ? '쪽' : ' pp'}`);
+  if (pages.length) {
+    const refs = sized.find(item => item.refs)?.refs;
+    const note = refs === 'excluded' ? (ko ? '참고문헌 제외' : 'references excluded')
+      : refs === 'included' ? (ko ? '참고문헌 포함' : 'references included') : '';
+    summary.push(note ? `${pages.join(', ')} (${note})` : pages.join(', '));
+  }
+  if (submission.review === 'double') summary.push(ko ? '이중 익명 심사' : 'Double-blind review');
+  else if (submission.review === 'single') summary.push(ko ? '단일 익명 심사' : 'Single-blind review');
+  const systems = [...new Set((submission.links || []).map(link => link.system).filter(Boolean))];
+  if (systems.length) summary.push(systems.join(' · '));
+  return summary;
+}
+
 export type Reminder = { id: string; title: string; body: string; date: Date; venueId: string };
 export function planReminders(events: ResearchEvent[], saved: string[], days: number, lang: Language, labels: Labels, now = Date.now()): Reminder[] {
-  return events.filter(e => saved.includes(e.venue.id) && e.at && /(Z|[+-]\d{2}:\d{2})$/.test(e.at) && (!e.publication || e.publication.state === 'published') && !e.conflicting_dates?.length)
+  return events.filter(e => saved.includes(e.venue.id) && e.at && /(Z|[+-]\d{2}:\d{2})$/.test(e.at) && (!e.publication || e.publication.state === 'published') && !e.conflicting_dates?.length && !e.needs_review)
     .map(e => ({ id: `paperseason:${e.id}`, title: `${e.venue.name} ${e.venue.year}`, body: `${eventLabel(e, lang, labels)} · ${lang === 'ko' ? `${days}일 전` : `${days} days before`}`, date: new Date(Date.parse(e.at!) - days*dayMs), venueId: e.venue.id }))
     .filter(r => Number.isFinite(r.date.getTime()) && r.date.getTime() > now)
     .sort((a,b) => a.date.getTime()-b.date.getTime() || a.id.localeCompare(b.id)).slice(0,60);
