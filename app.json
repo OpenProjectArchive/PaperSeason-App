@@ -13,7 +13,10 @@
     },
     "android": {
       "package": "io.openprojectarchive.paperseason",
-      "blockedPermissions": ["android.permission.SCHEDULE_EXACT_ALARM", "android.permission.USE_EXACT_ALARM"],
+      "blockedPermissions": [
+        "android.permission.SCHEDULE_EXACT_ALARM",
+        "android.permission.USE_EXACT_ALARM"
+      ],
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -22,7 +25,16 @@
       },
       "predictiveBackGestureEnabled": false
     },
-    "plugins": [["expo-notifications", {"color": "#253650", "enableRemoteNotifications": false}]],
+    "plugins": [
+      [
+        "expo-notifications",
+        {
+          "color": "#253650",
+          "enableRemoteNotifications": false
+        }
+      ],
+      "expo-sharing"
+    ],
     "web": {
       "favicon": "./assets/favicon.png"
     }

@@ -4,7 +4,7 @@
 
 ## 현재 상태
 
-사용자의 요청에 따라 **소스 작성까지 진행**했습니다. 이 PC의 C 드라이브 여유 공간 부족으로 패키지 설치가 중단되었으며, 불완전한 `node_modules`는 제거했습니다. 네이티브 앱, Expo Go, React Native Web 화면은 아직 실행하지 못했습니다.
+의존성 설치와 `npx expo-doctor` 진단(20개 항목 전부 통과), 타입 검사, 테스트, Android·iOS 번들 내보내기(`npx expo export`), Android 네이티브 프로젝트 생성(`npx expo prebuild`)까지 확인했습니다. React Native Web 화면도 실행해 확인했습니다. 네이티브 앱 실행과 스토어 빌드는 아직 하지 않았고, iOS 프로젝트 생성은 macOS에서만 가능합니다.
 
 확인한 범위는 순수 TypeScript 로직 테스트와 TSX 구문·로컬 파일 연결입니다. `npm run typecheck`, Expo 의존성 검사, 화면 테스트, Android·iPhone에서의 알림·공유 검증은 설치를 마친 뒤 진행해야 합니다. 템플릿 앱 아이콘도 최종 디자인으로 교체해야 합니다.
 
@@ -61,7 +61,49 @@ npx expo run:android
 npx expo run:ios
 ```
 
-`eas.json`에는 Android 테스트용 APK와 스토어용 빌드 프로필을 준비했습니다. EAS 사용은 선택사항이며 계정·서명·프로젝트 연결 후 별도로 실행해야 합니다. `development` 프로필을 사용할 경우 먼저 `npx expo install expo-dev-client`로 개발 클라이언트를 추가하세요. 빌드나 업로드는 아직 수행하지 않았습니다.
+### 클라우드 빌드 (Expo Build, 옛 EAS Build)
+
+`eas.json`에 세 가지 프로필이 있습니다. `development`는 개발 클라이언트용, `preview`는 설치해서 돌려보는 Android APK, `production`은 스토어용 빌드(Android는 .aab)입니다. `cli.appVersionSource`가 `remote`라 `versionCode`와 `buildNumber`는 Expo 서버가 관리하며, `production` 프로필의 `autoIncrement`가 빌드마다 하나씩 올립니다. 그래서 앱 설정에는 두 값을 적지 않습니다. 사용자에게 보이는 이름은 `app.json`의 `version`입니다.
+
+처음 빌드할 때는 Expo 계정이 필요하고, 아래 순서로 진행합니다. 계정 로그인부터는 이 저장소 밖의 작업입니다.
+
+```sh
+npm install --global eas-cli
+eas login                      # Expo 계정
+eas init                       # 프로젝트를 계정에 연결, app.json에 projectId 기록
+eas build --profile preview --platform android    # 설치용 APK
+eas build --profile production --platform android # Play 스토어용 .aab
+eas build --profile production --platform ios     # Apple Developer 계정 필요
+```
+
+Android 키스토어는 없으면 Expo가 만들어 서버에 보관합니다. iOS 빌드는 EAS CLI가 물을 때 Apple Developer 계정으로 로그인해야 하고, App Store 배포에는 연 $99 멤버십이 필요합니다. Play 스토어 업로드에는 $25 등록비가 필요하지만 빌드 자체에는 필요 없습니다. 스토어 제출은 `eas submit --profile production --platform android`로 하며, iOS는 App Store Connect에서 앱을 만든 뒤 `eas.json`의 `submit.production.ios.ascAppId`에 그 ID를 적어야 합니다.
+
+로컬 빌드는 `npx expo run:android`(Android Studio·JDK 필요)와 `npx expo run:ios`(Mac·Xcode 26.4 이상)로 합니다. `development` 프로필을 쓰려면 먼저 `npx expo install expo-dev-client`가 필요합니다. 아직 어떤 빌드도 실행한 적이 없습니다.
+
+### 빌드 전 점검
+
+```sh
+npm ci
+npx expo install --check   # SDK 58과 맞지 않는 패키지 확인, --fix로 교정
+npx expo-doctor            # 설정·의존성 전반 진단
+npm run typecheck
+npm test
+```
+
+SDK 58 환경 요건은 Node 22.13 이상(짝수 라인), Android 7 이상, iOS 16.4 이상, Xcode 26.4 이상입니다. 신아키텍처는 SDK 55부터 항상 켜져 있어 끌 수 없습니다. Android 릴리스 빌드는 기본으로 코드 축소가 켜지므로, 리플렉션을 쓰는 라이브러리를 추가하면 ProGuard 규칙이 필요할 수 있습니다.
+
+### 설치된 앱에 자료 갱신 보내기
+
+일정 자료는 앱에 함께 묶여 나가므로, 저장소가 매일 갱신돼도 설치된 앱은 그대로입니다. 스토어 심사 없이 자료만 보내려면 무선 업데이트(Expo Update)를 붙여야 합니다.
+
+```sh
+npx expo install expo-updates
+eas update:configure       # app.json에 updates.url과 runtimeVersion 기록
+# 이 설정 뒤에는 새 빌드를 한 번 만들어야 업데이트를 받습니다
+eas update --channel production
+```
+
+`runtimeVersion.policy`는 `fingerprint`, `appVersion`, `nativeVersion`, `sdkVersion` 중에 고릅니다. 네이티브 코드가 바뀌었는지 자동으로 따져 주는 `fingerprint`가 이 앱처럼 자료만 자주 바뀌는 경우에 맞습니다. 아직 적용하지 않았습니다.
 
 ## 자료와 개인정보
 
@@ -83,4 +125,4 @@ src/lib/device.web.ts      웹 미리보기용 동작
 tests/model.test.ts        설치 없이 실행하는 핵심 로직 검증
 ```
 
-프레임워크 및 패키지 버전은 [Expo SDK 58의 호환 목록](https://github.com/expo/expo/blob/sdk-58/packages/expo/bundledNativeModules.json)을 기준으로 작성했습니다. 현재 패키지 잠금 파일은 아직 없으며, 설치를 마친 뒤 생성된 `package-lock.json`을 함께 관리하세요.
+프레임워크 및 패키지 버전은 [Expo SDK 58의 호환 목록](https://github.com/expo/expo/blob/sdk-58/packages/expo/bundledNativeModules.json)을 기준으로 작성했습니다. `package-lock.json`이 저장소에 있으므로 설치는 `npm ci`로 하고, 패키지를 더할 때는 `npx expo install`을 써서 SDK에 맞는 버전을 받으세요.
