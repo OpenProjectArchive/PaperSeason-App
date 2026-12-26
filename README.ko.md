@@ -65,16 +65,17 @@ npx expo run:ios
 
 ## 자료와 개인정보
 
-`src/data/`는 기존 PaperSeason 저장소의 공식 일정 자료를 복사한 스냅샷입니다. 로그인·광고·분석 SDK·서버 업로드는 추가하지 않았습니다. 저장 데이터는 이 앱의 저장소에만 남고 앱 삭제 시 지워집니다. 기존 웹·Capacitor 앱의 관심 설정이 자동으로 이전되지는 않습니다.
+`src/data/`는 PaperSeason-Web 저장소가 공개하는 공식 일정 자료의 사본입니다. `.github/workflows/sync-data.yml`이 매일 `scripts/sync-data.mjs`를 실행해 `conferences.json`·`stages.json`·`changes.json`·`sync-status.json`·`workshop-catalog.json`을 내려받고, 내용이 바뀌었을 때만 `github-actions[bot]` 명의로 커밋합니다. `labels.json`·`preparation.json`·`ui-text.json`은 이 앱의 자료라 동기화 대상이 아닙니다. 로그인·광고·분석 SDK·서버 업로드는 추가하지 않았습니다. 저장 데이터는 이 앱의 저장소에만 남고 앱 삭제 시 지워집니다. 기존 웹·Capacitor 앱의 관심 설정이 자동으로 이전되지는 않습니다.
 
-일정 자동 갱신은 후속 작업입니다. 현재는 최신 원본 JSON을 복사하고 앱을 다시 빌드해야 합니다. 알림도 앱을 열 때 다시 계산하며, 앱을 장기간 열지 않으면 다음 60개 이후 일정이 자동 보충되지 않습니다. Android의 절전·정확한 알람 권한 설정 등에 따라 알림이 늦어질 수 있습니다.
+저장소의 자료는 자동으로 갱신되지만, 설치된 앱은 자료를 함께 묶어 배포하므로 새 빌드나 OTA 업데이트를 내보내야 반영됩니다. 수동 갱신은 `node scripts/sync-data.mjs`로 실행하고, 내려받기만 확인하려면 `--dry`를 붙이세요. 알림도 앱을 열 때 다시 계산하며, 앱을 장기간 열지 않으면 다음 60개 이후 일정이 자동 보충되지 않습니다. Android의 절전·정확한 알람 권한 설정 등에 따라 알림이 늦어질 수 있습니다.
 
 ## 파일 구성
 
 ```text
 App.tsx                    화면·탭·상세 모달
 src/styles.ts              React Native 스타일
-src/data/                  기존 공식 일정과 한영 레이블
+src/data/                  공식 일정 사본과 한영 레이블
+scripts/sync-data.mjs      PaperSeason-Web 자료 내려받기·검증
 src/lib/model.ts           일정·기간·시간대·알림 계획·ICS
 src/lib/usePreferences.ts  설정 읽기·쓰기·실패 복구
 src/lib/device.ts          휴대폰 알림·파일 공유

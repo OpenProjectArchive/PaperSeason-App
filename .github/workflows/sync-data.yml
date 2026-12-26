@@ -1,0 +1,32 @@
+name: Sync schedules from PaperSeason-Web
+on:
+  schedule:
+    - cron: '40 6 * * *' # Daily; scheduled runs may be delayed.
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sync-data
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Download published schedule data
+        run: node scripts/sync-data.mjs
+      - name: Check the app reads the new data
+        run: npm test
+      - name: Record synced data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data
+          if ! git diff --cached --quiet; then
+            git commit -m "Sync official schedules from PaperSeason-Web"
+            git push origin HEAD:main
+          fi
