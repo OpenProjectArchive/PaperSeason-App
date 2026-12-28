@@ -828,5 +828,75 @@
     "detected_at": "2026-12-18T05:30:38+00:00",
     "source": "https://2027.aclweb.org/",
     "evidence": "Author response period | February 14-18, 2027"
+  },
+  {
+    "conference_id": "iccv27",
+    "stage": "paper",
+    "from": null,
+    "to": "2027-03-11T23:59:00-12:00",
+    "kind": "published",
+    "detected_at": "2026-12-26T21:57:22+00:00",
+    "source": "https://iccv.thecvf.com/Conferences/2027/CallForPapers",
+    "evidence": "Submission Deadline* | Mar 11, 2027 AOE"
+  },
+  {
+    "conference_id": "iccv27",
+    "stage": "supplement",
+    "from": null,
+    "to": "2027-03-18T23:59:00-12:00",
+    "kind": "published",
+    "detected_at": "2026-12-26T21:57:22+00:00",
+    "source": "https://iccv.thecvf.com/Conferences/2027/CallForPapers",
+    "evidence": "Supplementary Materials Deadline | Mar 18, 2027 AOE"
+  },
+  {
+    "conference_id": "iccv27",
+    "stage": "reviews",
+    "from": null,
+    "to": "2027-05-05",
+    "kind": "published",
+    "detected_at": "2026-12-26T21:57:22+00:00",
+    "source": "https://iccv.thecvf.com/Conferences/2027/CallForPapers",
+    "evidence": "Reviews Released | May 5, 2027 AOE"
+  },
+  {
+    "conference_id": "iccv27",
+    "stage": "rebuttal_start",
+    "from": null,
+    "to": "2027-05-05",
+    "kind": "published",
+    "detected_at": "2026-12-26T21:57:22+00:00",
+    "source": "https://iccv.thecvf.com/Conferences/2027/CallForPapers",
+    "evidence": "Rebuttal Period | May 5-12, 2027 AOE"
+  },
+  {
+    "conference_id": "iccv27",
+    "stage": "rebuttal_end",
+    "from": null,
+    "to": "2027-05-12T23:59:00-12:00",
+    "kind": "published",
+    "detected_at": "2026-12-26T21:57:22+00:00",
+    "source": "https://iccv.thecvf.com/Conferences/2027/CallForPapers",
+    "evidence": "Rebuttal Period | May 5-12, 2027 AOE"
+  },
+  {
+    "conference_id": "iccv27",
+    "stage": "notification",
+    "from": null,
+    "to": "2027-06-09",
+    "kind": "published",
+    "detected_at": "2026-12-26T21:57:22+00:00",
+    "source": "https://iccv.thecvf.com/Conferences/2027/CallForPapers",
+    "evidence": "Final Decisions | Jun 9, 2027 AOE"
+  },
+  {
+    "conference_id": "iccv27",
+    "stage": "camera",
+    "from": null,
+    "to": "2027-07-09T23:59:00-12:00",
+    "kind": "published",
+    "detected_at": "2026-12-26T21:57:22+00:00",
+    "source": "https://iccv.thecvf.com/Conferences/2027/CallForPapers",
+    "evidence": "Camera-Ready Deadline | Jul 9, 2027 AOE"
   }
 ]
