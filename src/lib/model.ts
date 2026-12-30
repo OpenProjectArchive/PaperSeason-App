@@ -1,6 +1,9 @@
 export type Language = 'ko' | 'en';
 export type Period = 'upcoming' | 'archive';
 export type VenueKind = 'conference' | 'workshop';
+/** What the screen covers; 'all' is conferences and workshops together. */
+export type VenueScope = VenueKind | 'all';
+export function inScope(venue: Venue, scope: VenueScope): boolean { return scope === 'all' || (venue.kind || 'conference') === scope; }
 export type EventType = 'all' | 'submission' | 'review' | 'conference';
 export type Publication = { state: string; audience?: string; source?: string };
 export type RawDate = {
@@ -41,7 +44,7 @@ export type ResearchEvent = RawDate & {
   publication?: Publication;
 };
 export type Labels = { fields: Record<string, string[]>; stages: Record<string, string> };
-export type Filters = { period: Period; year: string; kind: VenueKind; field: string; query: string; type: EventType; savedOnly?: boolean; status?: string; sort?: 'deadline' | 'name' };
+export type Filters = { period: Period; year: string; kind: VenueScope; field: string; query: string; type: EventType; savedOnly?: boolean; status?: string; sort?: 'deadline' | 'name' };
 const committee = new Set(['peer', 'peer_end', 'meta_start', 'meta_end', 'reviewer_discussion_end']);
 const submission = new Set(['profile','coauthor_profile','abstract','short_abstract','late_abstract','paper','paper_update','supplement','camera','camera_early','registration','early_registration','regular_registration','poster','slides','video','copyright','checklist','reviewer_registration','reviewer_profile','commitment']);
 const dayMs = 86400000;
@@ -97,15 +100,15 @@ export function archiveMonths(events: ResearchEvent[]): { month: string; events:
   }
   return [...months].sort(([a], [b]) => b.localeCompare(a)).map(([month, list]) => ({ month, events: list }));
 }
-export function archiveYears(events: ResearchEvent[], kind: VenueKind, now = Date.now()): string[] {
-  return [...new Set(events.filter(e => (e.venue.kind || 'conference') === kind && isPast(e, now)).map(e => officialDay(e)!.slice(0,4)))].sort().reverse();
+export function archiveYears(events: ResearchEvent[], kind: VenueScope, now = Date.now()): string[] {
+  return [...new Set(events.filter(e => inScope(e.venue, kind) && isPast(e, now)).map(e => officialDay(e)!.slice(0,4)))].sort().reverse();
 }
 export function filterEvents(events: ResearchEvent[], filters: Filters, saved: string[], labels: Labels, now = Date.now()): ResearchEvent[] {
   const selected = new Set(saved), query = filters.query.trim().toLocaleLowerCase();
   return events.filter(event => {
     const v = event.venue, past = isPast(event, now);
     const text = [v.name, v.fullName, v.parent, v.year, v.location, ...(v.tags || []), ...(labels.fields[v.field] || [])].filter(Boolean).join(' ').toLocaleLowerCase();
-    return (v.kind || 'conference') === filters.kind
+    return inScope(v, filters.kind)
       && (filters.field === 'all' || v.field === filters.field)
       && (filters.type === 'all' || event.type === filters.type)
       && (!filters.savedOnly || selected.has(v.id))

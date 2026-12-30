@@ -75,3 +75,8 @@ test('past dates are split by month, newest first, without losing any',()=>{
   assert.equal(months.reduce((n,m)=>n+m.events.length,0),past.length);assert.ok(past.length>0);
   assert.deepEqual(months.map(m=>m.month),months.map(m=>m.month).sort().reverse());
 });
+test('all covers exactly the conferences and the workshops together',()=>{
+  const data=buildDataset(bundled(),read('stages')),at=Date.parse('2026-12-30T00:00:00Z');
+  const count=(kind:'all'|'conference'|'workshop')=>filterEvents(data.events,{kind,period:'upcoming',year:'all',field:'all',query:'',type:'all'},[],labels,at).length;
+  assert.ok(count('conference')>0&&count('workshop')>0);assert.equal(count('all'),count('conference')+count('workshop'));
+});
