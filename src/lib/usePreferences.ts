@@ -1,10 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { venues } from '../data';
 import { defaults, parsePreferences, serializePreferences, type UserPreferences } from './persistence';
 
 const key = 'paperseason.native.preferences.v1';
-const known = new Set(venues.map(v => v.id));
 export function usePreferences() {
   const [preferences, setPreferences] = useState<UserPreferences>({ ...defaults, saved: [] });
   const [ready, setReady] = useState(false), [loadError, setLoadError] = useState(false), [saveError, setSaveError] = useState(false);
@@ -13,7 +11,7 @@ export function usePreferences() {
   const load = useCallback(async () => {
     setLoadError(false);
     try {
-      const value = parsePreferences(await AsyncStorage.getItem(key), known);
+      const value = parsePreferences(await AsyncStorage.getItem(key));
       if (mounted.current) { current.current = value; setPreferences(value); setReady(true); }
     } catch { if (mounted.current) setLoadError(true); }
   }, []);

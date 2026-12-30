@@ -1,4 +1,4 @@
-import { dayKey, eventTime, hasDate, isPast, type Language, type RawDate, type ResearchEvent, type Stage, type Venue } from './model';
+import { dayKey, eventTime, hasDate, isPast, makeEvents, type Language, type RawDate, type ResearchEvent, type Stage, type Venue } from './model.ts';
 export type Zone = 'original' | 'Asia/Seoul' | 'UTC';
 export function displayDay(e: RawDate, zone: Zone): string | undefined {
   return e.date || (e.at ? zone === 'original' ? e.at.slice(0,10) : dayKey(new Date(e.at),zone) : undefined);
@@ -13,6 +13,8 @@ export function dateDetail(e: RawDate, lang: Language, zone: Zone): string {
 }
 export function processRecords(venue: Venue, stages: Stage[], includeCommittee: boolean): ResearchEvent[] {
   const excluded=new Set(['peer','peer_end','meta_start','meta_end','reviewer_discussion_end']);
+  // A workshop's tracks share a stage, so its own events are the full record.
+  if(venue.kind==='workshop'&&venue.id.startsWith('ws'))return makeEvents([venue],stages).sort((a,b)=>eventTime(a)-eventTime(b)||a.id.localeCompare(b.id));
   const states=venue.schedule?.stages || Object.fromEntries(Object.keys(venue.milestones || {}).map(key=>[key,{state:'published',audience:excluded.has(key)?'committee':'author'}]));
   return Object.entries(states).filter(([key,state])=>state&&(includeCommittee || state.audience!=='committee'&&!excluded.has(key))).map(([key,state])=>{
     const raw=venue.milestones?.[key] || venue.events.find(e=>e.stage===key) || {};

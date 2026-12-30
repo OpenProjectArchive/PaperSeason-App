@@ -15,6 +15,8 @@
 - **관심 학회**: 연도별 학회 저장·해제, 가까운 마감, 전체 일정
 - **일정 상세**: 공식 날짜와 원래 시각, KST 비교, 전체 투고 과정, 공식 출처
 - **설정**: 한국어·영어, 마감 1·3·7일 전 알림, 자료 확인 날짜
+- **워크숍**: 공식 목록의 모든 워크숍과 학회 공통 일정을 일정·달력·관심 등록·알림에 함께 표시
+- **자동 갱신**: 앱을 열 때 PaperSeason-Web이 공개한 최신 일정을 받아 저장하고, 오프라인에서는 마지막으로 받은 일정을 표시
 - **로컬 저장**: AsyncStorage로 관심 학회·언어·알림 설정 유지, 읽기·쓰기 실패 시 재시도
 - **알림 연결 코드**: 직접 켠 뒤 최대 60개 예약, 날짜만 있는 일정·심사위원 전용·공식 날짜 충돌 제외, 설정 변경 시 재예약
 - **캘린더 공유 연결 코드**: 날짜·시각을 보존한 ICS 파일을 기기 공유 화면으로 전달
@@ -107,9 +109,9 @@ eas update --channel production
 
 ## 자료와 개인정보
 
-`src/data/`는 PaperSeason-Web 저장소가 공개하는 공식 일정 자료의 사본입니다. `.github/workflows/sync-data.yml`이 매일 `scripts/sync-data.mjs`를 실행해 `conferences.json`·`stages.json`·`changes.json`·`sync-status.json`·`workshop-catalog.json`을 내려받고, 내용이 바뀌었을 때만 `github-actions[bot]` 명의로 커밋합니다. `labels.json`·`preparation.json`·`ui-text.json`은 이 앱의 자료라 동기화 대상이 아닙니다. 로그인·광고·분석 SDK·서버 업로드는 추가하지 않았습니다. 저장 데이터는 이 앱의 저장소에만 남고 앱 삭제 시 지워집니다. 기존 웹·Capacitor 앱의 관심 설정이 자동으로 이전되지는 않습니다.
+`src/data/`는 PaperSeason-Web 저장소가 공개하는 공식 일정 자료의 사본입니다. `.github/workflows/sync-data.yml`이 매일 `scripts/sync-data.mjs`를 실행해 `conferences.json`·`stages.json`·`changes.json`·`sync-status.json`·`workshop-catalog.json`을 내려받고, 내용이 바뀌었을 때만 저장소 관리자(`Myeongjuuu`) 명의로 커밋합니다. `labels.json`·`preparation.json`·`ui-text.json`은 이 앱의 자료라 동기화 대상이 아닙니다. 로그인·광고·분석 SDK·서버 업로드는 추가하지 않았습니다. 저장 데이터는 이 앱의 저장소에만 남고 앱 삭제 시 지워집니다. 기존 웹·Capacitor 앱의 관심 설정이 자동으로 이전되지는 않습니다.
 
-저장소의 자료는 자동으로 갱신되지만, 설치된 앱은 자료를 함께 묶어 배포하므로 새 빌드나 OTA 업데이트를 내보내야 반영됩니다. 수동 갱신은 `node scripts/sync-data.mjs`로 실행하고, 내려받기만 확인하려면 `--dry`를 붙이세요. 알림도 앱을 열 때 다시 계산하며, 앱을 장기간 열지 않으면 다음 60개 이후 일정이 자동 보충되지 않습니다. Android의 절전·정확한 알람 권한 설정 등에 따라 알림이 늦어질 수 있습니다.
+설치된 앱은 함께 묶인 자료로 시작한 뒤, 실행할 때와 한 시간 넘게 지나 다시 열 때 `https://openprojectarchive.github.io/PaperSeason-Web/data`에서 더 새로운 자료를 받아 저장합니다(`src/lib/useDataset.ts`). 그래서 일정 갱신에는 새 빌드가 필요 없습니다. 형식이 맞지 않는 응답은 버리고 기존 자료를 유지합니다. 수동 갱신은 `node scripts/sync-data.mjs`로 실행하고, 내려받기만 확인하려면 `--dry`를 붙이세요. 알림도 앱을 열 때 다시 계산하며, 앱을 장기간 열지 않으면 다음 60개 이후 일정이 자동 보충되지 않습니다. Android의 절전·정확한 알람 권한 설정 등에 따라 알림이 늦어질 수 있습니다.
 
 ## 파일 구성
 

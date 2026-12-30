@@ -10,7 +10,7 @@ export type RawDate = {
   previous?: string; change_kind?: string;
   needs_review?: boolean; review_reason?: string;
 };
-export type RawEvent = RawDate & { stage: string; label?: string; type?: string };
+export type RawEvent = RawDate & { stage: string; label?: string; labelEn?: string; track?: string; type?: string };
 export type SubmissionLink = { system?: string; kind?: string; url: string; dated?: boolean };
 export type SubmissionItem = { type: string; max?: number; refs?: string; evidence?: string };
 export type Submission = {
@@ -31,9 +31,13 @@ export type CatalogItem = {
   site?: string; site_status?: string; site_checked?: string;
   dates?: CatalogDate[]; submission?: Submission;
 };
+export type CatalogGroup = {
+  parent: string; year: number; source: string; status?: string; checked_at?: string; over?: boolean;
+  meeting?: { date?: string; end?: string }; guidance?: CatalogDate[]; items: CatalogItem[];
+};
 export type Stage = { id: string; label: string; group: string };
 export type ResearchEvent = RawDate & {
-  id: string; stage: string; label: string; type: string; venue: Venue;
+  id: string; stage: string; label: string; labelEn?: string; track?: string; type: string; venue: Venue;
   publication?: Publication;
 };
 export type Labels = { fields: Record<string, string[]>; stages: Record<string, string> };
@@ -46,12 +50,17 @@ export function makeEvents(venues: Venue[], stages: Stage[], includeCommittee = 
   const stageMap = new Map(stages.map(s => [s.id, s]));
   return venues.flatMap(venue => {
     const records = new Map<string, RawEvent>();
-    for (const event of venue.events || []) if (event.stage) records.set(event.stage, event);
+    for (const event of venue.events || []) if (event.stage) {
+      // A workshop can have one deadline per track; a conference has one record per stage.
+      let key = event.stage;
+      if (venue.kind === 'workshop') for (let n = 2; records.has(key); n++) key = `${event.stage}:${n}`;
+      records.set(key, event);
+    }
     for (const [stage, record] of Object.entries(venue.milestones || {})) {
       if (record && !records.has(stage) && (record.at || record.date || record.on || record.month)) records.set(stage, { ...record, stage });
     }
-    const events = [...records.values()].filter(r => includeCommittee || !committee.has(r.stage) && venue.schedule?.stages?.[r.stage]?.audience !== 'committee').map(raw => ({
-      ...raw, id: `${venue.id}:${raw.stage}`, date: raw.on || raw.date,
+    const events = [...records.entries()].filter(([, r]) => includeCommittee || !committee.has(r.stage) && venue.schedule?.stages?.[r.stage]?.audience !== 'committee').map(([key, raw]) => ({
+      ...raw, id: `${venue.id}:${key}`, date: raw.on || raw.date,
       label: raw.label || stageMap.get(raw.stage)?.label || raw.stage,
       type: raw.type || (raw.stage === 'conference' ? 'conference' : submission.has(raw.stage) ? 'submission' : 'review'),
       venue, publication: venue.schedule?.stages?.[raw.stage], source: raw.source || venue.source
@@ -97,8 +106,8 @@ export function filterEvents(events: ResearchEvent[], filters: Filters, saved: s
   }).sort((a,b) => filters.sort === 'name' ? a.venue.name.localeCompare(b.venue.name) || eventTime(a)-eventTime(b) : filters.period === 'archive' ? eventTime(b)-eventTime(a) || a.id.localeCompare(b.id) : eventTime(a)-eventTime(b) || a.id.localeCompare(b.id));
 }
 export function eventLabel(event: ResearchEvent, lang: Language, labels: Labels): string {
-  if (lang === 'ko') return event.label;
-  return labels.stages[event.stage] || (event.stage === 'unannounced' ? 'Dates to be announced' : 'Official milestone');
+  const name = lang === 'ko' ? event.label : event.labelEn || labels.stages[event.stage] || (event.stage === 'unannounced' ? 'Dates to be announced' : 'Official milestone');
+  return event.track ? `${name} · ${event.track}` : name;
 }
 export function formatDate(event: RawDate, lang: Language): { date: string; detail: string } {
   if (event.at && Number.isFinite(Date.parse(event.at))) {
@@ -113,9 +122,10 @@ export function formatDate(event: RawDate, lang: Language): { date: string; deta
 
 // A workshop's dates arrive as the source wrote them, so `on` becomes `date`
 // exactly as makeEvents does for a venue, and the list is ordered by time.
+export function day(date: CatalogDate): CatalogDate { return { ...date, date: date.on || date.date }; }
 export function catalogDates(item: CatalogItem): CatalogDate[] {
   return (item.dates || [])
-    .map(date => ({ ...date, date: date.on || date.date }))
+    .map(day)
     .sort((a, b) => eventTime(a) - eventTime(b) || a.stage.localeCompare(b.stage));
 }
 export function nextCatalogDate(item: CatalogItem, now = Date.now()): CatalogDate | undefined {

@@ -70,11 +70,11 @@ test('ICS escapes metadata and folds long UTF-8 lines without splitting a charac
   for(const line of calendar.split('\r\n'))assert.ok(Buffer.byteLength(line)<=75);
   assert.match(calendar,/\\;/);assert.match(calendar,/\\,/);
 });
-test('saved settings round-trip and remove unknown or duplicate venue IDs',()=>{
+test('saved settings round-trip, drop duplicates and keep ids this copy does not list yet',()=>{
   const data={saved:['a','a','unknown'],lang:'en' as const,reminders:true,reminderDays:3 as const};
-  assert.deepEqual(parsePreferences(serializePreferences(data),new Set(['a'])),{...data,saved:['a']});
-  assert.throws(()=>parsePreferences('{invalid',new Set(['a'])));
-  assert.throws(()=>parsePreferences('{"version":2,"saved":[]}',new Set(['a'])));
+  assert.deepEqual(parsePreferences(serializePreferences(data)),{...data,saved:['a','unknown']});
+  assert.throws(()=>parsePreferences('{invalid'));
+  assert.throws(()=>parsePreferences('{"version":2,"saved":[]}'));
 });
 test('bundled original schedules normalize without duplicate IDs or committee records',()=>{
   const venues=JSON.parse(readFileSync(new URL('../src/data/conferences.json',import.meta.url),'utf8'));
