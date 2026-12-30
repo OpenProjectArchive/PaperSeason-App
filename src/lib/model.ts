@@ -88,6 +88,15 @@ export function daysAway(event: RawDate, now = Date.now()): number | null {
   const target = event.date || dayKey(new Date(event.at!), 'Asia/Seoul');
   return Math.round((Date.parse(`${target}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / dayMs);
 }
+/** Finished dates by month, newest first. */
+export function archiveMonths(events: ResearchEvent[]): { month: string; events: ResearchEvent[] }[] {
+  const months = new Map<string, ResearchEvent[]>();
+  for (const e of events) {
+    const key = officialDay(e)?.slice(0, 7);
+    if (key) { if (!months.has(key)) months.set(key, []); months.get(key)!.push(e); }
+  }
+  return [...months].sort(([a], [b]) => b.localeCompare(a)).map(([month, list]) => ({ month, events: list }));
+}
 export function archiveYears(events: ResearchEvent[], kind: VenueKind, now = Date.now()): string[] {
   return [...new Set(events.filter(e => (e.venue.kind || 'conference') === kind && isPast(e, now)).map(e => officialDay(e)!.slice(0,4)))].sort().reverse();
 }

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { brief, catalogShelves, defaultGroup, groupKey, soonest, workshopVenues } from '../src/lib/catalog.ts';
 import { buildDataset, compact, DATA_URL, download, isDataset, type RawDataset } from '../src/lib/dataset.ts';
-import { eventLabel, filterEvents, makeEvents, planReminders, type CatalogGroup, type Labels, type Venue } from '../src/lib/model.ts';
+import { archiveMonths, eventLabel, filterEvents, makeEvents, planReminders, type CatalogGroup, type Labels, type Venue } from '../src/lib/model.ts';
 import { calendarWeeks, processRecords } from '../src/lib/workspace.ts';
 
 const labels: Labels={fields:{},stages:{paper:'Paper deadline',notification:'Decisions'}};
@@ -68,4 +68,10 @@ test('newer published data replaces the bundle; same-age, broken or partial data
   const calls:string[]=[];assert.equal(await download(site({'sync-status.json':{last_run:raw.lastRun}},calls),raw),null);assert.deepEqual(calls,['sync-status.json']);
   await assert.rejects(download(site({'workshop-catalog.json':{groups:[]}}),raw));
   await assert.rejects(download(site({'changes.json':undefined}),raw));
+});
+test('past dates are split by month, newest first, without losing any',()=>{
+  const data=buildDataset(bundled(),read('stages')),at=Date.parse('2026-12-30T00:00:00Z');
+  const past=filterEvents(data.events,{kind:'workshop',period:'archive',year:'2026',field:'all',query:'',type:'all'},[],labels,at),months=archiveMonths(past);
+  assert.equal(months.reduce((n,m)=>n+m.events.length,0),past.length);assert.ok(past.length>0);
+  assert.deepEqual(months.map(m=>m.month),months.map(m=>m.month).sort().reverse());
 });
